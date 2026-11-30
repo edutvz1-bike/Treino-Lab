@@ -805,14 +805,68 @@
     }
 
     .footer {
-      padding: 25px 10px;
+      padding: 25px 10px 30px;
       color: var(--muted);
       font-size: 12px;
       text-align: center;
     }
 
+    .footer-brand,
+    .footer-creator,
+    .footer-creator-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-brand {
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .footer strong {
       color: var(--navy);
+    }
+
+    .footer-creator {
+      flex-direction: column;
+      gap: 7px;
+      margin: 18px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-creator-label,
+    .footer-creator-copy {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer .footer-creator-name {
+      color: var(--ink);
+      font-size: 15px;
+      letter-spacing: .02em;
+    }
+
+    .footer-creator-links {
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 2px;
+    }
+
+    .footer-creator-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .footer-creator-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .footer-creator-copy {
+      margin-top: 2px;
     }
 
     .spinner {
@@ -1503,7 +1557,15 @@
     </section>
 
     <footer class="footer">
-      <strong>Treino Lab</strong> · Treine com propósito. Evolua com consistência.
+      <div class="footer-brand"><strong>Treino Lab</strong><span>Treine com propósito. Evolua com consistência.</span></div>
+      <div class="footer-creator">
+        <span class="footer-creator-label">Idealizado e desenvolvido por</span>
+        <strong class="footer-creator-name">Eduardo Tavares</strong>
+        <div class="footer-creator-links">
+          <a href="https://www.instagram.com/eduardotavares_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Eduardo Tavares"><span aria-hidden="true">◎</span> @eduardotavares_</a>
+        </div>
+        <span class="footer-creator-copy">© 2026 · Todos os direitos reservados.</span>
+      </div>
     </footer>
   </main>
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navegação principal" hidden><a href="#weeklySummarySection" data-nav="week" aria-label="Resumo semanal"><span aria-hidden="true">📅</span><small>Semana</small></a><a href="#pmcSection" data-nav="performance" aria-label="Gestão de Performance"><span aria-hidden="true">📈</span><small>Performance</small></a><a href="#lastRideAnalysisCard" data-nav="analyze" aria-label="Analisar meu último treino"><span aria-hidden="true">🔍</span><small>Analisar</small></a><a href="#workoutSection" data-nav="workout" aria-label="Gerar meu treino"><span aria-hidden="true">🚴</span><small>Treino</small></a><a href="#coachAiSection" data-nav="coach" aria-label="Conversar com o Coach IA"><span aria-hidden="true">🧠</span><small>Coach IA</small></a></nav>
