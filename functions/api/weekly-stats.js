@@ -9,8 +9,10 @@ export async function onRequestGet({ env }) {
   const monday = new Date(now);
   monday.setUTCDate(now.getUTCDate() - ((now.getUTCDay() + 6) % 7));
   monday.setUTCHours(0, 0, 0, 0);
+  const sunday = new Date(monday);
+  sunday.setUTCDate(sunday.getUTCDate() + 6);
   const startDate = monday.toISOString().slice(0, 10);
-  const endDate = now.toISOString().slice(0, 10);
+  const endDate = sunday.toISOString().slice(0, 10);
 
   try {
     const token = await garminToken(env);
