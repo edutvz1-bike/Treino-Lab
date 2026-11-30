@@ -13,8 +13,10 @@ export async function onRequestGet({ env }) {
   currentMonday.setUTCHours(0, 0, 0, 0);
   const firstMonday = new Date(currentMonday);
   firstMonday.setUTCDate(firstMonday.getUTCDate() - 21);
+  const lastSunday = new Date(currentMonday);
+  lastSunday.setUTCDate(lastSunday.getUTCDate() + 6);
   const startDate = firstMonday.toISOString().slice(0, 10);
-  const endDate = now.toISOString().slice(0, 10);
+  const endDate = lastSunday.toISOString().slice(0, 10);
 
   try {
     const token = await garminToken(env);
@@ -28,7 +30,6 @@ export async function onRequestGet({ env }) {
       start.setUTCDate(start.getUTCDate() + index * 7);
       const end = new Date(start);
       end.setUTCDate(end.getUTCDate() + 6);
-      if (index === 3) end.setTime(now.getTime());
       const startKey = start.toISOString().slice(0, 10);
       const endKey = end.toISOString().slice(0, 10);
       const rides = activities.filter(activity => {
