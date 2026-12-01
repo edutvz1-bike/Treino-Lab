@@ -3126,11 +3126,12 @@
         ? String(Math.floor(Number(data.sleepMinutes) / 60)).padStart(2, "0") + ":" + String(Math.round(Number(data.sleepMinutes) % 60)).padStart(2, "0") : "";
       $("#healthHeartRateValue").textContent = data.averageHeartRate ? data.averageHeartRate + " bpm" : "Sem dados";
       $("#healthRestingHeartRateValue").textContent = data.restingHeartRate ? data.restingHeartRate + " bpm" : "Sem dados";
-      $("#healthHrvValue").textContent = data.hrvValue ? data.hrvValue.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " ms" : "Sem dados";
+      const hrvInteger = data.hrvValue != null && Number.isFinite(Number(data.hrvValue)) ? Math.round(Number(data.hrvValue)) : null;
+      $("#healthHrvValue").textContent = hrvInteger != null ? hrvInteger + " ms" : "Sem dados";
       $("#restingHR").value = data.restingHeartRate != null && Number.isFinite(Number(data.restingHeartRate)) && Number(data.restingHeartRate) > 0
         ? String(Math.round(Number(data.restingHeartRate))) : "";
-      $("#hrvMs").value = data.hrvValue != null && Number.isFinite(Number(data.hrvValue)) && Number(data.hrvValue) >= 0
-        ? String(Number(data.hrvValue)) : "";
+      $("#hrvMs").value = hrvInteger != null && hrvInteger >= 0
+        ? String(hrvInteger) : "";
       const synced = data.syncedAt ? new Date(data.syncedAt).toLocaleString("pt-BR") : "—";
       const hrvDetail = data.hrvValue ? " · HRV: " + (data.hrvMetric || "RMSSD") + (data.hrvDate ? " (" + new Date(data.hrvDate).toLocaleDateString("pt-BR") + ")" : "") : " · HRV ainda sem registro disponível";
       $("#healthSyncDetails").textContent = "Última sincronização: " + synced +
